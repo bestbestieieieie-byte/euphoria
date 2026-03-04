@@ -1,0 +1,127 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-fixed);
+  background: rgba(40, 6, 38, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all var(--transition-base);
+}
+
+.scrolled {
+  background: rgba(40, 6, 38, 0.96);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+
+.headerContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+}
+
+.logoImage {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 186, 235, 0.4);
+  object-fit: cover;
+}
+
+.nav {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.navLink {
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  transition: all var(--transition-base);
+}
+
+.navLink:hover {
+  color: var(--color-text-primary);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.verifyBtn {
+  display: none;
+}
+
+.mobileMenuButton {
+  display: none;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--color-text-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2);
+  cursor: pointer;
+}
+
+.mobileMenu {
+  position: fixed;
+  inset: 72px 0 auto 0;
+  background: rgba(10, 10, 15, 0.96);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: var(--space-6);
+  z-index: var(--z-fixed);
+  display: grid;
+  gap: var(--space-4);
+}
+
+.mobileNavLink {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.mobileActions {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+@media (max-width: 860px) {
+  .nav {
+    display: none;
+  }
+
+  .verifyBtn {
+    display: inline-flex;
+  }
+
+  .mobileMenuButton {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 520px) {
+  .verifyBtn {
+    display: none;
+  }
+}

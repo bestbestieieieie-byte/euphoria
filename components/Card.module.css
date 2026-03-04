@@ -1,0 +1,61 @@
+.card {
+  position: relative;
+  background: rgba(40, 6, 38, 0.9);
+  border: 1px solid rgba(255, 186, 235, 0.3);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-7);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+  box-shadow: 0 14px 50px rgba(0, 0, 0, 0.18);
+}
+
+.card:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+}
+
+.card--interactive {
+  cursor: pointer;
+}
+
+.card--gradient::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255, 186, 235, 0.45), transparent 55%),
+    radial-gradient(circle at 80% 20%, rgba(255, 61, 163, 0.32), transparent 55%);
+  opacity: 1;
+}
+
+.cardInner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.cardIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--color-text-primary);
+}
+
+.cardTitle {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.01em;
+}
+
+.cardDescription {
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}

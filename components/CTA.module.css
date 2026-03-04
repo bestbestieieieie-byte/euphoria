@@ -1,0 +1,76 @@
+.cta {
+  padding: var(--space-24) 0;
+}
+
+.ctaCard {
+  position: relative;
+  background: rgba(40, 6, 38, 0.9);
+  border: 1px solid rgba(255, 186, 235, 0.32);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-14) var(--space-8);
+  text-align: center;
+  overflow: hidden;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.25);
+}
+
+.ctaBackground {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ctaGradient {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.28;
+}
+
+.ctaGradient:nth-child(1) {
+  top: -220px;
+  left: -180px;
+  background: rgba(255, 186, 235, 0.9);
+}
+
+.ctaGradient:nth-child(2) {
+  bottom: -240px;
+  right: -160px;
+  background: rgba(255, 61, 163, 0.9);
+}
+
+.ctaContent {
+  position: relative;
+  z-index: 1;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.ctaTitle {
+  font-size: clamp(28px, 3.6vw, 44px);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-4);
+}
+
+.ctaDescription {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin-bottom: var(--space-8);
+}
+
+.ctaActions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+@media (max-width: 520px) {
+  .ctaCard {
+    padding: var(--space-12) var(--space-6);
+  }
+}
