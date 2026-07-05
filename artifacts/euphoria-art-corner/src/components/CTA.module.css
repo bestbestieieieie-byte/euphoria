@@ -4,8 +4,8 @@
 
 .ctaCard {
   position: relative;
-  background: rgba(40, 6, 38, 0.9);
-  border: 1px solid rgba(255, 186, 235, 0.32);
+  background: rgba(30, 5, 5, 0.9);
+  border: 1px solid rgba(255, 80, 80, 0.32);
   border-radius: var(--radius-2xl);
   padding: var(--space-14) var(--space-8);
   text-align: center;
@@ -32,13 +32,13 @@
 .ctaGradient:nth-child(1) {
   top: -220px;
   left: -180px;
-  background: rgba(255, 186, 235, 0.9);
+  background: rgba(255, 80, 80, 0.9);
 }
 
 .ctaGradient:nth-child(2) {
   bottom: -240px;
   right: -160px;
-  background: rgba(255, 61, 163, 0.9);
+  background: rgba(220, 38, 38, 0.9);
 }
 
 .ctaContent {

@@ -1,6 +1,6 @@
 .stats {
   padding: var(--space-24) 0;
-  background: linear-gradient(180deg, transparent, rgba(255, 186, 235, 0.08), transparent);
+  background: linear-gradient(180deg, transparent, rgba(255, 80, 80, 0.06), transparent);
 }
 
 .header {
@@ -31,7 +31,7 @@
 
 .verifyCard {
   grid-column: span 6;
-  background: rgba(40, 6, 38, 0.9);
+  background: rgba(30, 5, 5, 0.9);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-2xl);
   padding: var(--space-7);
@@ -62,9 +62,7 @@
   background: rgba(255, 255, 255, 0.03);
 }
 
-.copyMeta {
-  min-width: 0;
-}
+.copyMeta { min-width: 0; }
 
 .copyLabel {
   font-size: var(--font-size-sm);
@@ -103,7 +101,5 @@
 }
 
 @media (max-width: 900px) {
-  .verifyCard {
-    grid-column: span 12;
-  }
+  .verifyCard { grid-column: span 12; }
 }

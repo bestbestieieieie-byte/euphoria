@@ -2,19 +2,19 @@
 
 /* Tokens */
 :root {
-  /* Colors */
-  --color-background: #140013;
-  --color-surface: rgba(40, 6, 38, 0.82);
-  --color-surface-hover: rgba(56, 10, 54, 0.96);
+  /* Colors — RED theme */
+  --color-background: #0d0000;
+  --color-surface: rgba(30, 5, 5, 0.82);
+  --color-surface-hover: rgba(45, 8, 8, 0.96);
   --color-border: rgba(255, 255, 255, 0.08);
   --color-border-hover: rgba(255, 255, 255, 0.14);
   
   --color-text-primary: rgba(255, 255, 255, 0.95);
   --color-text-secondary: rgba(255, 255, 255, 0.65);
-  --color-text-muted: rgba(255, 240, 250, 0.6);
+  --color-text-muted: rgba(255, 235, 235, 0.6);
   
-  --color-primary-start: #ff9ad8;
-  --color-primary-end: #ff3da3;
+  --color-primary-start: #ff7070;
+  --color-primary-end: #dc2626;
   
   --color-gray-600: #52525b;
   --color-gray-700: #3f3f46;
@@ -106,7 +106,7 @@ body {
   overflow-x: hidden;
 }
 
-/* Premium background layers */
+/* Background layers — red glows */
 body::before {
   content: '';
   position: fixed;
@@ -114,9 +114,9 @@ body::before {
   pointer-events: none;
   z-index: -1;
   background:
-    radial-gradient(1100px 600px at 20% 0%, rgba(255, 186, 235, 0.22), transparent 55%),
-    radial-gradient(900px 520px at 80% 12%, rgba(255, 61, 163, 0.2), transparent 55%),
-    radial-gradient(800px 520px at 50% 90%, rgba(255, 255, 255, 0.08), transparent 60%);
+    radial-gradient(1100px 600px at 20% 0%, rgba(255, 80, 80, 0.18), transparent 55%),
+    radial-gradient(900px 520px at 80% 12%, rgba(220, 38, 38, 0.16), transparent 55%),
+    radial-gradient(800px 520px at 50% 90%, rgba(255, 255, 255, 0.05), transparent 60%);
 }
 
 /* Typography */
@@ -138,13 +138,11 @@ p {
   color: var(--color-text-secondary);
 }
 
-/* Links */
 a {
   color: inherit;
   text-decoration: none;
 }
 
-/* Button Reset */
 button {
   font-family: inherit;
   border: none;
@@ -152,41 +150,22 @@ button {
   cursor: pointer;
 }
 
-/* Focus States */
 *:focus-visible {
   outline: 2px solid var(--color-primary-start);
   outline-offset: 2px;
 }
 
-/* Selection */
 ::selection {
-  background: var(--color-primary-start);
+  background: var(--color-primary-end);
   color: white;
 }
 
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-}
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--color-surface); }
+::-webkit-scrollbar-thumb { background: var(--color-gray-700); border-radius: var(--radius-full); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-gray-600); }
 
-::-webkit-scrollbar-track {
-  background: var(--color-surface);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--color-gray-700);
-  border-radius: var(--radius-full);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-gray-600);
-}
-
-/* Common elements */
-img, svg, video {
-  display: block;
-  max-width: 100%;
-}
+img, svg, video { display: block; max-width: 100%; }
 
 hr {
   border: 0;
@@ -203,18 +182,12 @@ hr {
   background-clip: text;
 }
 
-/* Section spacing */
-.section {
-  padding: var(--space-16) 0;
-}
+.section { padding: var(--space-16) 0; }
 
 @media (min-width: 768px) {
-  .section {
-    padding: var(--space-20) 0;
-  }
+  .section { padding: var(--space-20) 0; }
 }
 
-/* Surface helpers */
 .surface {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -231,12 +204,8 @@ hr {
   transform: translateY(-1px);
 }
 
-/* Subtle shadow */
-.shadowSoft {
-  box-shadow: var(--shadow-soft);
-}
+.shadowSoft { box-shadow: var(--shadow-soft); }
 
-/* Gradient border */
 .gradient-border {
   position: relative;
   background: var(--color-surface);
@@ -256,7 +225,6 @@ hr {
   pointer-events: none;
 }
 
-/* Container */
 .container {
   width: 100%;
   max-width: 1280px;
@@ -265,12 +233,9 @@ hr {
 }
 
 @media (min-width: 768px) {
-  .container {
-    padding: 0 var(--space-8);
-  }
+  .container { padding: 0 var(--space-8); }
 }
 
-/* Animations */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
@@ -302,14 +267,12 @@ hr {
 .animate-scaleIn { animation: scaleIn 0.5s ease-out forwards; }
 .animate-float { animation: float 3s ease-in-out infinite; }
 
-/* Responsive Typography */
 @media (max-width: 768px) {
   h1 { font-size: var(--font-size-4xl); }
   h2 { font-size: var(--font-size-3xl); }
   h3 { font-size: var(--font-size-2xl); }
 }
 
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .animate-fadeIn,

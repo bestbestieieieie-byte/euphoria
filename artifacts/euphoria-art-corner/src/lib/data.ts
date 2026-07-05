@@ -1,95 +1,88 @@
-import {
-  Activity,
-  BarChart2,
-  Globe,
-  Headphones,
-  LineChart,
-  ShieldCheck,
-  TrendingUp,
-  Zap,
-  Crosshair,
-  Briefcase
-} from 'lucide-react';
+import { TrendingUp, ShieldCheck, Zap, Users } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
-export const serverInfo = {
-  name: "Trading Empire",
-  tagline: "The #1 Trading Community on Discord",
-  inviteLink: "https://discord.gg/tradingempire",
-  id: "1234567890123456789"
-};
+export interface StatItem {
+  icon: LucideIcon;
+  value: string;
+  label: string;
+  description?: string;
+}
 
-export const statsData = [
-  { label: "Active Traders", value: "45K+", icon: Activity },
-  { label: "Daily Signals", value: "120+", icon: Zap },
-  { label: "Success Rate", value: "84%", icon: Crosshair },
-  { label: "Total Volume", value: "$2.4B", icon: BarChart2 }
-];
+export interface FeatureItem {
+  icon: LucideIcon;
+  title: string;
+  description: string;
+}
 
-export const featuresData = [
+export interface OwnerData {
+  displayName: string;
+  username: string;
+  userId: string;
+  image: string;
+  role: string;
+}
+
+export const featuresData: FeatureItem[] = [
+  {
+    icon: TrendingUp,
+    title: 'Real-Time Trade Signals',
+    description:
+      'Institutional-grade alerts with entry, stop-loss, and target delivered instantly by top analysts across all markets.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Verified Owners & Safety',
+    description:
+      'Confirm the official server ID and owner IDs before you follow any signal or send any money. Stay safe.',
+  },
   {
     icon: Zap,
-    title: "Real-Time Signals",
-    description: "Institutional-grade trading signals delivered instantly by top-tier analysts. Actionable setups with entry, targets, and stop-loss."
+    title: 'Algo Bot Alerts',
+    description:
+      'Proprietary bots scanning whale wallets, order flow, and momentum 24/7 so you never miss a setup.',
   },
   {
-    icon: Headphones,
-    title: "Live Voice Trading",
-    description: "Trade alongside experts on live voice every morning from the opening bell. Watch screens, hear the logic, take the trades."
+    icon: Users,
+    title: 'Live Voice Trading',
+    description:
+      'Join analysts every morning on live voice. Watch the screens, hear the logic, and take the trades together.',
   },
-  {
-    icon: Activity,
-    title: "Algorithmic Bots",
-    description: "Proprietary market scanning bots tracking momentum, whale wallets, and order flow 24/7. Never miss a setup."
-  },
-  {
-    icon: Briefcase,
-    title: "Premium Education",
-    description: "A comprehensive library of trading strategies, technical analysis, and risk management. Learn to fish, don't just eat."
-  }
 ];
 
-export const pricingData = [
+export const statsData: StatItem[] = [
   {
-    tier: "Basic Access",
-    price: "Free",
-    features: [
-      "Public Trading Chat",
-      "Weekly Watchlists",
-      "Community Support",
-      "Basic Educational Resources"
-    ],
-    isPopular: false,
+    icon: ShieldCheck,
+    value: 'Verify First',
+    label: 'Check server + owner IDs',
+    description: 'Always confirm the server ID and owner IDs before following any signal or sending funds.',
   },
   {
-    tier: "Empire Elite",
-    price: "$99/mo",
-    features: [
-      "All Basic Features",
-      "Real-Time Trade Alerts",
-      "Live Morning Voice Sessions",
-      "Proprietary Bot Access",
-      "1-on-1 Mentorship",
-      "Advanced Order Flow Data"
-    ],
-    isPopular: true,
-  }
+    icon: Users,
+    value: '45,000+ traders',
+    label: 'Trading Empire community',
+    description: 'A serious Discord community for signals, live sessions, and profitable trading.',
+  },
 ];
 
-export const testimonialsData = [
+export const ownersData: OwnerData[] = [
   {
-    name: "Alex_Trades",
-    role: "Crypto Trader",
-    content: "Since joining Trading Empire, my win rate skyrocketed. The live trading floor is incomparable to any other server. It's like having a team of analysts working for you.",
+    displayName: 'Empire Lead',
+    username: 'empirelead',
+    userId: '596582397873618945',
+    image: '/assets/trading-logo-optimized.gif',
+    role: 'Owner',
   },
   {
-    name: "Marcus_FX",
-    role: "Forex Specialist",
-    content: "The institutional order flow bots alone are worth 10x the subscription. This isn't a group, it's an edge. If you're serious, you need to be here.",
+    displayName: 'Head Analyst',
+    username: 'headanalyst',
+    userId: '1304855960598351932',
+    image: '/assets/trading-logo-optimized.gif',
+    role: 'Lead Analyst',
   },
-  {
-    name: "Sarah_W",
-    role: "Options Trader",
-    content: "Professional, serious, and incredibly profitable. Trading Empire filtered out the noise so I could focus on real setups. Changed my entire career.",
-  }
 ];
+
+export const serverInfo = {
+  name: 'Trading Empire',
+  id: '1370390022171267214',
+  inviteLink: 'https://discord.gg/tradingempire',
+};

@@ -1,42 +1,73 @@
-import { motion } from "framer-motion";
-import { statsData } from "../lib/data";
+'use client';
 
-export function Stats() {
+import React, { useState } from 'react';
+import { serverInfo } from '@/lib/data';
+import { Copy, Check } from 'lucide-react';
+import styles from './Stats.module.css';
+
+const CopyRow: React.FC<{ label: string; value: string }> = ({ label, value }) => {
+  const [copied, setCopied] = useState(false);
+
+  const onCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1200);
+    } catch {
+      // ignore
+    }
+  };
+
   return (
-    <section className="relative py-5" style={{ borderTop: "1px solid rgba(245,183,49,0.08)", borderBottom: "1px solid rgba(245,183,49,0.08)" }}>
-      {/* Ticker tape */}
-      <div className="overflow-hidden relative">
-        <div className="flex ticker-scroll gap-0">
-          {[...Array(2)].map((_, pass) => (
-            <div key={pass} className="flex items-center gap-0 shrink-0" style={{ minWidth: "max-content" }}>
-              {[
-                { sym: "BTC", val: "$97,420", chg: "+2.4%" },
-                { sym: "ETH", val: "$3,620", chg: "+1.8%" },
-                { sym: "SOL", val: "$168.40", chg: "+5.2%" },
-                { sym: "AAPL", val: "$218.40", chg: "+0.6%" },
-                { sym: "SPY", val: "$542.10", chg: "-0.3%" },
-                { sym: "NVDA", val: "$875.30", chg: "+3.1%" },
-                { sym: "BNB", val: "$598", chg: "+1.2%" },
-                { sym: "XRP", val: "$2.14", chg: "+4.8%" },
-                { sym: "TSLA", val: "$248.60", chg: "+1.9%" },
-                { sym: "QQQ", val: "$470.20", chg: "+0.8%" },
-                { sym: "EUR/USD", val: "1.0841", chg: "-0.1%" },
-                { sym: "GLD", val: "$242.80", chg: "+0.5%" },
-              ].map((item, i) => (
-                <div key={i} className="flex items-center gap-3 px-6 py-3" style={{ borderRight: "1px solid rgba(255,255,255,0.05)" }}>
-                  <span className="text-xs font-black text-white/50 tracking-widest uppercase" style={{ fontFamily: "JetBrains Mono,monospace" }}>
-                    {item.sym}
-                  </span>
-                  <span className="text-sm font-mono font-bold text-white/80">{item.val}</span>
-                  <span className={`text-xs font-mono font-bold ${item.chg.startsWith("+") ? "text-green-400" : "text-red-400"}`}>
-                    {item.chg}
-                  </span>
-                </div>
-              ))}
+    <div className={styles.copyRow}>
+      <div className={styles.copyMeta}>
+        <div className={styles.copyLabel}>{label}</div>
+        <div className={styles.copyValue}>{value}</div>
+      </div>
+      <button className={styles.copyButton} onClick={onCopy} aria-label={`Copy ${label}`}>
+        {copied ? <Check size={16} /> : <Copy size={16} />}
+      </button>
+    </div>
+  );
+};
+
+export const Stats: React.FC = () => {
+  return (
+    <section id="stats" className={styles.stats}>
+      <div className="container">
+        <div className={styles.header}>
+          <h2 className={styles.title}>
+            Verify our <span className="gradient-text">Empire</span>
+          </h2>
+          <p className={styles.subtitle}>
+            Don't get tricked by lookalikes. Confirm the official server ID before you follow any signal
+            or send any funds.
+          </p>
+        </div>
+
+        <div className={styles.verifyGrid}>
+          <div className={styles.verifyCard}>
+            <div className={styles.cardTitle}>Official Server ID</div>
+            <CopyRow label={serverInfo.name} value={serverInfo.id} />
+            <div className={styles.note}>Always check the Server ID in Discord before trusting anyone claiming to be staff.</div>
+          </div>
+
+          <div className={styles.verifyCard}>
+            <div className={styles.cardTitle}>Stay Safe</div>
+            <div className={styles.copyRow} style={{ flexDirection: 'column', alignItems: 'flex-start', gap: '0.5rem' }}>
+              <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '0.9rem', lineHeight: 1.6 }}>
+                ✅ Only join from the official invite link<br />
+                ✅ Verify the server ID matches above<br />
+                ✅ Never send funds to unverified users<br />
+                ✅ Report imposters to our mods
+              </p>
             </div>
-          ))}
+            <div className={styles.note}>
+              If someone claims to be staff, always confirm their identity through the official server first.
+            </div>
+          </div>
         </div>
       </div>
     </section>
   );
-}
+};

@@ -8,7 +8,7 @@ import styles from './Header.module.css';
 
 const navLinks = [
   { label: 'About', href: '#features' },
-  { label: 'Owner IDs', href: '#stats' },
+  { label: 'Server ID', href: '#stats' },
   { label: 'Team', href: '#team' },
 ];
 
@@ -39,7 +39,7 @@ export const Header: React.FC = () => {
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
           >
-            <img src="/assets/logo.png" alt={serverInfo.name} className={styles.logoImage} />
+            <img src="/assets/trading-logo-optimized.gif" alt={serverInfo.name} className={styles.logoImage} />
             <span>{serverInfo.name.toUpperCase()}</span>
           </a>
 
@@ -66,7 +66,7 @@ export const Header: React.FC = () => {
               onClick={() => handleNavClick('#stats')}
               className={styles.verifyBtn}
             >
-              Verify IDs
+              Verify ID
             </Button>
 
             <Button
@@ -112,7 +112,7 @@ export const Header: React.FC = () => {
               onClick={() => handleNavClick('#stats')}
               style={{ width: '100%' }}
             >
-              Verify IDs
+              Verify ID
             </Button>
             <Button
               as="a"
