@@ -30,62 +30,64 @@ export const Header: React.FC = () => {
   return (
     <>
       <header className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}>
-        <div className={`container ${styles.headerContainer}`}>
-          <a
-            href="#"
-            className={styles.logo}
-            onClick={(e) => {
-              e.preventDefault();
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-          >
-            <img src="/assets/trading-logo-optimized.gif" alt={serverInfo.name} className={styles.logoImage} />
-            <span>{serverInfo.name.toUpperCase()}</span>
-          </a>
+        {/* Announcement bar */}
+        <div className={styles.announcement}>
+          <span className={styles.announceDot} />
+          <strong>Live now</strong>
+          &nbsp;·&nbsp; Real-time signals dropping daily &nbsp;·&nbsp; 120k+ traders strong
+        </div>
 
-          <nav className={styles.nav}>
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className={styles.navLink}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick(link.href);
-                }}
+        {/* Main nav */}
+        <div className={styles.headerInner}>
+          <div className={styles.headerContainer}>
+            <a
+              href="#"
+              className={styles.logo}
+              onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+            >
+              <img src="/assets/trading-logo-optimized.gif" alt={serverInfo.name} className={styles.logoImage} />
+              <span>{serverInfo.name.toUpperCase()}</span>
+            </a>
+
+            <nav className={styles.nav}>
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className={styles.navLink}
+                  onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+
+            <div className={styles.actions}>
+              <Button
+                variant="secondary"
+                size="md"
+                onClick={() => handleNavClick('#stats')}
+                className={styles.verifyBtn}
               >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-
-          <div className={styles.actions}>
-            <Button
-              variant="secondary"
-              size="md"
-              onClick={() => handleNavClick('#stats')}
-              className={styles.verifyBtn}
-            >
-              Verify ID
-            </Button>
-
-            <Button
-              as="a"
-              href={serverInfo.inviteLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              size="md"
-            >
-              Join Server
-            </Button>
-
-            <button
-              className={styles.mobileMenuButton}
-              onClick={() => setMobileMenuOpen((v) => !v)}
-              aria-label="Toggle menu"
-            >
-              {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
-            </button>
+                Verify ID
+              </Button>
+              <Button
+                as="a"
+                href={serverInfo.inviteLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                size="md"
+              >
+                Join Server
+              </Button>
+              <button
+                className={styles.mobileMenuButton}
+                onClick={() => setMobileMenuOpen((v) => !v)}
+                aria-label="Toggle menu"
+              >
+                {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -97,31 +99,16 @@ export const Header: React.FC = () => {
               key={link.href}
               href={link.href}
               className={styles.mobileNavLink}
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavClick(link.href);
-              }}
+              onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
             >
               {link.label}
             </a>
           ))}
           <div className={styles.mobileActions}>
-            <Button
-              variant="secondary"
-              size="lg"
-              onClick={() => handleNavClick('#stats')}
-              style={{ width: '100%' }}
-            >
+            <Button variant="secondary" size="lg" onClick={() => handleNavClick('#stats')} style={{ width: '100%' }}>
               Verify ID
             </Button>
-            <Button
-              as="a"
-              href={serverInfo.inviteLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              size="lg"
-              style={{ width: '100%' }}
-            >
+            <Button as="a" href={serverInfo.inviteLink} target="_blank" rel="noopener noreferrer" size="lg" style={{ width: '100%' }}>
               Join Server
             </Button>
           </div>

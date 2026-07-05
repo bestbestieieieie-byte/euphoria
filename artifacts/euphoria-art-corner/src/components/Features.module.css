@@ -1,25 +1,26 @@
 .features {
   padding: var(--space-24) 0;
+  position: relative;
 }
 
 .featuresHeader {
   text-align: center;
-  margin-bottom: var(--space-16);
+  margin-bottom: var(--space-14);
 }
 
 .featuresTitle {
-  font-size: clamp(32px, 4.5vw, 52px);
-  font-weight: var(--font-weight-extrabold);
+  font-size: clamp(34px, 5vw, 56px);
+  font-weight: 800;
   letter-spacing: -0.03em;
   margin-bottom: var(--space-5);
 }
 
 .featuresSubtitle {
-  font-size: var(--font-size-lg);
+  font-size: 1.05rem;
   color: var(--color-text-secondary);
-  max-width: 680px;
+  max-width: 580px;
   margin: 0 auto;
-  line-height: 1.65;
+  line-height: 1.7;
 }
 
 .featuresGrid {
@@ -28,6 +29,6 @@
   gap: var(--space-5);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 768px) {
   .featuresGrid { grid-template-columns: 1fr; }
 }

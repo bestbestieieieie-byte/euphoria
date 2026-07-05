@@ -1,116 +1,90 @@
+/* Pill-shaped buttons — inspired by boostmania.gg */
+
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
-  font-family: 'Outfit', sans-serif;
-  font-weight: var(--font-weight-bold);
+  gap: 8px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
   font-size: var(--font-size-base);
   line-height: 1;
-  border-radius: var(--radius-lg);
-  transition: all var(--transition-base);
+  border-radius: 999px;          /* full pill */
+  transition: all 0.22s ease;
   cursor: pointer;
   white-space: nowrap;
   user-select: none;
   position: relative;
   overflow: hidden;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.01em;
 }
 
-.button:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
+.button:disabled { opacity: 0.4; cursor: not-allowed; }
 
 /* Sizes */
-.button--sm {
-  padding: var(--space-2) var(--space-4);
-  font-size: var(--font-size-sm);
-}
+.button--sm  { padding: 8px 18px;  font-size: var(--font-size-sm); }
+.button--md  { padding: 11px 24px; }
+.button--lg  { padding: 14px 32px; font-size: var(--font-size-lg); }
 
-.button--md {
-  padding: var(--space-3) var(--space-6);
-}
-
-.button--lg {
-  padding: 14px var(--space-8);
-  font-size: var(--font-size-lg);
-}
-
-/* Primary — vivid red gradient */
+/* ── Primary — vivid red gradient ────────────── */
 .button--primary {
-  background: linear-gradient(135deg, #ef4444 0%, #dc2626 50%, #b91c1c 100%);
-  color: white;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(135deg, #f87171 0%, #dc2626 55%, #b91c1c 100%);
+  color: #fff;
+  border: none;
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.1) inset,
-    0 8px 32px rgba(185, 28, 28, 0.5),
-    0 2px 8px rgba(0, 0, 0, 0.35);
+    0 0 0 1px rgba(255,255,255,0.08) inset,
+    0 6px 28px rgba(185, 28, 28, 0.55),
+    0 2px 6px rgba(0,0,0,0.4);
 }
 
 .button--primary:hover:not(:disabled) {
-  background: linear-gradient(135deg, #f87171 0%, #ef4444 50%, #dc2626 100%);
-  transform: translateY(-2px);
+  background: linear-gradient(135deg, #fca5a5 0%, #ef4444 55%, #dc2626 100%);
+  transform: translateY(-2px) scale(1.02);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.12) inset,
-    0 14px 40px rgba(220, 38, 38, 0.55),
-    0 4px 12px rgba(0, 0, 0, 0.4);
+    0 0 0 1px rgba(255,255,255,0.1) inset,
+    0 12px 40px rgba(220, 38, 38, 0.6),
+    0 4px 10px rgba(0,0,0,0.45);
 }
 
-.button--primary:active:not(:disabled) {
-  transform: translateY(0);
-}
+.button--primary:active:not(:disabled) { transform: translateY(0) scale(0.99); }
 
-/* Shine sweep on hover */
+/* Shine sweep */
 .button--primary::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    105deg,
-    transparent 30%,
-    rgba(255, 255, 255, 0.18) 50%,
-    transparent 70%
-  );
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.2) 50%, transparent 70%);
   opacity: 0;
   transform: translateX(-60%);
-  transition: opacity 0.3s ease, transform 0.35s ease;
+  transition: opacity 0.3s, transform 0.35s;
   pointer-events: none;
 }
+.button--primary:hover::before { opacity: 1; transform: translateX(60%); }
 
-.button--primary:hover::before {
-  opacity: 1;
-  transform: translateX(60%);
-}
-
-/* Secondary */
+/* ── Secondary — glass pill ──────────────────── */
 .button--secondary {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.05);
   color: var(--color-text-primary);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
 }
 
 .button--secondary:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
   transform: translateY(-1px);
 }
 
-/* Ghost */
+/* ── Ghost ───────────────────────────────────── */
 .button--ghost {
   background: transparent;
   color: var(--color-text-secondary);
   border: none;
 }
-
 .button--ghost:hover:not(:disabled) {
   color: var(--color-text-primary);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255,255,255,0.04);
 }
 
-/* Icon */
-.button--icon {
-  padding: var(--space-3);
-  border-radius: var(--radius-md);
-}
+/* ── Icon ────────────────────────────────────── */
+.button--icon { padding: 10px; border-radius: 12px; }

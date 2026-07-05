@@ -58,43 +58,51 @@ export const Hero: React.FC = () => {
 
   return (
     <section className={styles.hero}>
+      {/* Starfield + glow layers */}
       <div className={styles.heroBackground}>
-        <div className={styles.grid} />
+        <div className={styles.stars1} />
+        <div className={styles.stars2} />
+        <div className={styles.stars3} />
         <div className={styles.glow} />
+        <div className={styles.vignette} />
       </div>
 
       <div className={styles.heroContent}>
+        {/* Badge pill */}
         <motion.div
           initial={{ opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           className={styles.heroBadge}
         >
-          <span className="badge-red">
+          <span className="live-badge">
             <span className="dot" />
             Live Trading Signals
           </span>
         </motion.div>
 
+        {/* Floating logo */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
+          initial={{ opacity: 0, scale: 0.88 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
+          transition={{ duration: 0.55, delay: 0.1 }}
           className={styles.heroLogo}
         >
           <img src="/assets/trading-logo-optimized.gif" alt={`${serverInfo.name} Logo`} />
         </motion.div>
 
+        {/* Headline */}
         <motion.h1
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          transition={{ duration: 0.65, delay: 0.2 }}
           className={styles.heroTitle}
         >
           Welcome to{' '}
           <span className="gradient-text">{serverInfo.name}</span>
         </motion.h1>
 
+        {/* Subtitle */}
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -105,10 +113,11 @@ export const Hero: React.FC = () => {
           algo bots, live voice sessions, and a verified community.
         </motion.p>
 
+        {/* Discord invite card */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
+          transition={{ duration: 0.6, delay: 0.42 }}
           className={styles.discordInviteCard}
         >
           {loading ? (
@@ -116,18 +125,18 @@ export const Hero: React.FC = () => {
           ) : (
             <div className={styles.inviteInner}>
               <div className={styles.inviteIconContainer}>
-                {discordData?.icon ? (
-                  <img src={discordData.icon} alt="Server Icon" className={styles.inviteIcon} />
-                ) : (
-                  <img src="/assets/trading-logo-optimized.gif" alt="Server Icon" className={styles.inviteIcon} />
-                )}
+                <img
+                  src={discordData?.icon ?? '/assets/trading-logo-optimized.gif'}
+                  alt="Server Icon"
+                  className={styles.inviteIcon}
+                />
               </div>
               <div className={styles.inviteInfo}>
                 <div className={styles.inviteName}>{discordData?.name || serverInfo.name}</div>
                 <div className={styles.inviteStats}>
                   <span className={styles.onlineDot} />
                   {discordData?.online ? `${discordData.online.toLocaleString()} Online` : 'Active now'}
-                  <span className={styles.statsSeparator}> • </span>
+                  <span className={styles.statsSeparator}> · </span>
                   {discordData?.members ? `${discordData.members.toLocaleString()} Members` : '45,000+ Members'}
                 </div>
               </div>
@@ -145,10 +154,11 @@ export const Hero: React.FC = () => {
           )}
         </motion.div>
 
+        {/* Action buttons */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
+          transition={{ duration: 0.6, delay: 0.54 }}
           className={styles.heroActions}
         >
           <Button
@@ -169,17 +179,18 @@ export const Hero: React.FC = () => {
           </Button>
         </motion.div>
 
+        {/* Disclaimer */}
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.65 }}
+          transition={{ duration: 0.6, delay: 0.68 }}
           className={styles.disclaimer}
         >
           Always verify the server ID and owner IDs before following signals or sending funds. Stay safe.
         </motion.p>
       </div>
 
-      <button className={styles.scrollIndicator} onClick={handleScroll} aria-label="Scroll">
+      <button className={styles.scrollIndicator} onClick={handleScroll} aria-label="Scroll down">
         <ChevronDown size={20} />
       </button>
     </section>
