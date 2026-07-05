@@ -1,50 +1,30 @@
-'use client';
+import { serverInfo } from "../lib/data";
 
-import React from 'react';
-import { serverInfo } from '@/lib/data';
-import styles from './Footer.module.css';
-
-export const Footer: React.FC = () => {
-  const handleNavClick = (href: string) => {
-    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
-  };
-
+export function Footer() {
   return (
-    <footer className={styles.footer}>
-      <div className="container">
-        <div className={styles.inner}>
-          <div className={styles.brand}>
-            <img src="/assets/logo.png" alt={serverInfo.name} className={styles.logo} />
-            <div>
-              <span className={styles.name}>{serverInfo.name}</span>
-              <p className={styles.tagline}>20k member kawaii art server</p>
-            </div>
+    <footer className="border-t border-white/5 bg-background relative z-10">
+      <div className="container mx-auto px-4 py-12">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+          
+          <div className="flex items-center gap-3">
+            <img 
+              src="/assets/trading-logo-optimized.gif" 
+              alt="Trading Empire Logo" 
+              className="w-8 h-8 rounded-lg object-cover ring-1 ring-primary/20"
+            />
+            <span className="font-bold text-white">{serverInfo.name}</span>
           </div>
-
-          <nav className={styles.links}>
-            <a
-              href={serverInfo.inviteLink}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Join Discord
-            </a>
-            <button onClick={() => handleNavClick('#features')}>
-              About
-            </button>
-            <button onClick={() => handleNavClick('#stats')}>
-              Verification
-            </button>
-            <button onClick={() => handleNavClick('#team')}>
-              Team
-            </button>
-          </nav>
-
-          <div className={styles.bottom}>
-            <p>© {new Date().getFullYear()} {serverInfo.name}. All rights reserved.</p>
+          
+          <div className="text-sm text-muted-foreground text-center md:text-left">
+            <p>Disclaimer: Trading involves significant risk of loss and is not suitable for every investor. Information provided is for educational purposes only.</p>
           </div>
+          
+          <div className="text-sm text-white/50">
+            &copy; {new Date().getFullYear()} {serverInfo.name}. All rights reserved.
+          </div>
+          
         </div>
       </div>
     </footer>
   );
-};
+}
