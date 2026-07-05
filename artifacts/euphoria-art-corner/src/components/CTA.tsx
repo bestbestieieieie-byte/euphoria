@@ -1,39 +1,69 @@
 import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import { serverInfo } from "../lib/data";
 
 export function CTA() {
   return (
-    <section className="py-32 relative overflow-hidden">
-      <div className="absolute inset-0 bg-primary/5" />
-      <div className="noise-bg absolute inset-0 mix-blend-overlay opacity-30" />
-      
-      <div className="container mx-auto px-4 relative z-10">
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
+    <section className="py-28 relative overflow-hidden">
+      {/* Gold blobs */}
+      <div className="absolute inset-0 pointer-events-none"
+        style={{ background: "radial-gradient(ellipse at 50% 50%, rgba(245,183,49,0.07) 0%, transparent 65%)" }} />
+
+      <div className="max-w-5xl mx-auto px-6 lg:px-10 relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="glass-card max-w-4xl mx-auto p-12 md:p-16 rounded-[2.5rem] text-center border border-primary/20 relative overflow-hidden"
+          className="rounded-[2rem] overflow-hidden relative"
+          style={{
+            background: "linear-gradient(135deg, rgba(245,183,49,0.08) 0%, rgba(20,15,35,0.6) 60%)",
+            border: "1px solid rgba(245,183,49,0.15)",
+            boxShadow: "0 0 80px rgba(245,183,49,0.06), inset 0 1px 0 rgba(245,183,49,0.1)",
+          }}
         >
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-primary/20 blur-[100px] pointer-events-none rounded-full" />
-          
-          <h2 className="text-4xl md:text-6xl font-bold text-white mb-6 relative z-10 leading-tight">
-            Stop Trading Alone.<br/>
-            Start <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Winning Together.</span>
-          </h2>
-          
-          <p className="text-xl text-white/70 mb-10 max-w-2xl mx-auto relative z-10">
-            Join thousands of serious traders capitalizing on market volatility every single day.
-          </p>
-          
-          <a 
-            href={serverInfo.inviteLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-16 items-center justify-center rounded-xl bg-primary px-10 text-lg font-bold text-black shadow-[0_0_40px_rgba(0,255,136,0.4)] hover:shadow-[0_0_60px_rgba(0,255,136,0.6)] hover:scale-105 transition-all duration-300 relative z-10"
-          >
-            Enter Trading Empire
-          </a>
+          {/* Line grid inside card */}
+          <div className="absolute inset-0 opacity-30 pointer-events-none line-grid" />
+
+          <div className="relative z-10 px-10 md:px-20 py-20 text-center">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase mb-8"
+              style={{ background: "rgba(245,183,49,0.1)", border: "1px solid rgba(245,183,49,0.2)", color: "#f5b731" }}>
+              <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
+              Open Enrollment
+            </div>
+
+            <h2 className="font-black text-white leading-tight mb-6"
+              style={{ fontFamily: "Syne,sans-serif", fontSize: "clamp(2.4rem, 6vw, 4.5rem)", letterSpacing: "-0.04em" }}>
+              Stop trading alone.<br />
+              <span className="gold-text">Start winning together.</span>
+            </h2>
+
+            <p className="text-white/40 text-lg mb-10 max-w-xl mx-auto" style={{ fontFamily: "Inter,sans-serif" }}>
+              Join 45,000+ traders capitalizing on every market move. Real signals. Real results. Right now.
+            </p>
+
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <a
+                href={serverInfo.inviteLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="button-cta-join"
+                className="group inline-flex items-center gap-2 px-9 py-5 rounded-2xl font-bold text-[16px] transition-all duration-200 hover:scale-105 active:scale-95"
+                style={{
+                  background: "linear-gradient(135deg, #f5b731 0%, #e8841e 100%)",
+                  color: "#0a0b14",
+                  boxShadow: "0 0 50px rgba(245,183,49,0.4), 0 6px 30px rgba(0,0,0,0.5)",
+                }}
+              >
+                Enter Trading Empire
+                <ArrowUpRight className="w-5 h-5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </a>
+            </div>
+
+            <p className="text-white/20 text-sm mt-6" style={{ fontFamily: "Inter,sans-serif" }}>
+              Free to join · No credit card required
+            </p>
+          </div>
         </motion.div>
       </div>
     </section>

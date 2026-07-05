@@ -1,34 +1,56 @@
-import { Link } from "wouter";
+import { useState, useEffect } from "react";
 import { serverInfo } from "../lib/data";
 
 export function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 30);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-background/80 backdrop-blur-md">
-      <div className="container mx-auto px-4 h-20 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-3 group">
-          <div className="relative w-10 h-10 rounded-xl overflow-hidden ring-1 ring-primary/20 group-hover:ring-primary/50 transition-all duration-300">
-            <img 
-              src="/assets/trading-logo-optimized.gif" 
-              alt="Trading Empire Logo" 
-              className="w-full h-full object-cover scale-110"
-            />
+    <nav
+      className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
+      style={{
+        background: scrolled ? "rgba(6,7,16,0.9)" : "transparent",
+        backdropFilter: scrolled ? "blur(24px)" : "none",
+        borderBottom: scrolled ? "1px solid rgba(245,183,49,0.08)" : "none",
+      }}
+    >
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 h-[72px] flex items-center justify-between">
+        <a href="/" className="flex items-center gap-3 group">
+          <div
+            className="w-9 h-9 rounded-xl overflow-hidden transition-all duration-300 group-hover:scale-105"
+            style={{ boxShadow: "0 0 16px rgba(245,183,49,0.25)" }}
+          >
+            <img src="/assets/trading-logo-optimized.gif" alt="Trading Empire" className="w-full h-full object-cover" />
           </div>
-          <span className="font-sans font-bold text-xl tracking-tight text-white group-hover:text-primary transition-colors">
-            {serverInfo.name}
+          <span className="font-black text-[17px] text-white tracking-tight" style={{ fontFamily: "Syne,sans-serif", letterSpacing: "-0.03em" }}>
+            Trading Empire
           </span>
-        </Link>
-        
-        <div className="hidden md:flex items-center gap-8">
-          <a href="#features" className="text-sm font-medium text-muted-foreground hover:text-white transition-colors">Features</a>
-          <a href="#performance" className="text-sm font-medium text-muted-foreground hover:text-white transition-colors">Performance</a>
-          <a href="#pricing" className="text-sm font-medium text-muted-foreground hover:text-white transition-colors">Pricing</a>
+        </a>
+
+        <div className="hidden md:flex items-center gap-9">
+          {[["Signals", "#features"], ["Performance", "#performance"], ["Membership", "#pricing"]].map(([label, href]) => (
+            <a key={href} href={href} className="text-[13px] font-medium text-white/40 hover:text-white/90 transition-colors tracking-wide uppercase">
+              {label}
+            </a>
+          ))}
         </div>
 
-        <a 
+        <a
           href={serverInfo.inviteLink}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-6 text-sm font-bold text-primary-foreground shadow-[0_0_20px_rgba(0,255,136,0.3)] hover:shadow-[0_0_30px_rgba(0,255,136,0.5)] hover:scale-105 transition-all duration-300"
+          data-testid="button-nav-join"
+          className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-[13px] font-bold tracking-wide transition-all duration-200 hover:scale-105 active:scale-95"
+          style={{
+            background: "linear-gradient(135deg, #f5b731 0%, #e8841e 100%)",
+            color: "#0a0b14",
+            boxShadow: "0 0 24px rgba(245,183,49,0.3)",
+          }}
         >
           Join Server
         </a>

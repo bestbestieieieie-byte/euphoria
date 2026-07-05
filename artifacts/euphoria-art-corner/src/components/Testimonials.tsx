@@ -1,41 +1,63 @@
 import { motion } from "framer-motion";
 import { testimonialsData } from "../lib/data";
-import { MessageSquareQuote } from "lucide-react";
+
+const avatarColors = ["#f5b731", "#ef4444", "#f5b731"];
 
 export function Testimonials() {
   return (
-    <section className="py-32 relative bg-black/40 border-y border-white/5">
-      <div className="container mx-auto px-4 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-20">
-          <h2 className="text-sm font-bold text-accent tracking-widest uppercase mb-4">Community</h2>
-          <h3 className="text-4xl md:text-5xl font-bold text-white mb-6">Built By Traders, For Traders.</h3>
-        </div>
+    <section className="py-28 relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="text-center mb-16"
+        >
+          <p className="text-xs font-bold tracking-[0.2em] uppercase mb-4" style={{ color: "#f5b731", fontFamily: "JetBrains Mono,monospace" }}>
+            Community
+          </p>
+          <h2 className="font-black text-white"
+            style={{ fontFamily: "Syne,sans-serif", fontSize: "clamp(2rem, 4.5vw, 3.2rem)", letterSpacing: "-0.03em" }}>
+            Built by traders,{" "}
+            <span className="gold-text">for traders.</span>
+          </h2>
+        </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-6">
-          {testimonialsData.map((testimonial, index) => (
+        <div className="grid md:grid-cols-3 gap-5">
+          {testimonialsData.map((t, i) => (
             <motion.div
-              key={index}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="glass-card p-8 rounded-2xl relative"
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              className="rounded-3xl p-7 flex flex-col justify-between"
+              style={{
+                background: "rgba(255,255,255,0.025)",
+                border: "1px solid rgba(255,255,255,0.07)",
+              }}
             >
-              <MessageSquareQuote className="absolute top-6 right-6 w-8 h-8 text-white/5" />
-              
-              <div className="mb-6 relative z-10">
-                <p className="text-lg text-white/90 italic leading-relaxed">
-                  "{testimonial.content}"
-                </p>
+              {/* Stars */}
+              <div className="flex gap-0.5 mb-5">
+                {[...Array(5)].map((_, j) => (
+                  <span key={j} style={{ color: "#f5b731", fontSize: "14px" }}>★</span>
+                ))}
               </div>
-              
-              <div className="flex items-center gap-4 relative z-10 border-t border-white/5 pt-6 mt-auto">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-black font-bold font-mono">
-                  {testimonial.name.charAt(0)}
+
+              <p className="text-white/75 leading-relaxed mb-6 flex-1" style={{ fontFamily: "Inter,sans-serif", fontSize: "0.95rem" }}>
+                "{t.content}"
+              </p>
+
+              <div className="flex items-center gap-3 pt-5"
+                style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
+                <div className="w-10 h-10 rounded-full flex items-center justify-center text-[11px] font-black shrink-0"
+                  style={{ background: `${avatarColors[i]}18`, border: `1px solid ${avatarColors[i]}35`, color: avatarColors[i] }}>
+                  {t.name.charAt(0)}
                 </div>
                 <div>
-                  <div className="font-bold text-white">{testimonial.name}</div>
-                  <div className="text-sm text-primary">{testimonial.role}</div>
+                  <div className="text-white font-bold text-sm" style={{ fontFamily: "Syne,sans-serif" }}>{t.name}</div>
+                  <div className="text-xs" style={{ color: avatarColors[i], opacity: 0.8 }}>{t.role}</div>
                 </div>
               </div>
             </motion.div>
