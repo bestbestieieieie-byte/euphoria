@@ -1,0 +1,39 @@
+.features {
+  padding: var(--space-24) 0;
+}
+
+.featuresHeader {
+  text-align: center;
+  margin-bottom: var(--space-14);
+}
+
+.featuresTitle {
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-4);
+}
+
+.featuresSubtitle {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+  max-width: 760px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--space-6);
+}
+
+.featuresGrid > :global(*) {
+  grid-column: span 6;
+}
+
+@media (max-width: 900px) {
+  .featuresGrid > :global(*) {
+    grid-column: span 12;
+  }
+}

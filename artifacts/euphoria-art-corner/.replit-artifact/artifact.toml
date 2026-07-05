@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Euphoria's Art Corner"
+version = "1.0.0"
+id = "artifacts/euphoria-art-corner"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19220
+
+[services.development]
+run = "pnpm --filter @workspace/euphoria-art-corner run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/euphoria-art-corner", "run", "build" ]
+publicDir = "artifacts/euphoria-art-corner/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19220"
+BASE_PATH = "/"
