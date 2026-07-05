@@ -1,4 +1,4 @@
-import { TrendingUp, ShieldCheck, Zap, Users } from 'lucide-react';
+import { BarChart3, ShieldCheck, Bot, Radio } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 export interface StatItem {
@@ -24,28 +24,28 @@ export interface OwnerData {
 
 export const featuresData: FeatureItem[] = [
   {
-    icon: TrendingUp,
+    icon: BarChart3,
     title: 'Real-Time Trade Signals',
     description:
-      'Institutional-grade alerts with entry, stop-loss, and target delivered instantly by top analysts across all markets.',
+      'Institutional-grade alerts with entry, stop-loss, and target delivered instantly by top analysts across forex, crypto, and stocks.',
   },
   {
     icon: ShieldCheck,
-    title: 'Verified Owners & Safety',
+    title: 'Verified & Safe Community',
     description:
-      'Confirm the official server ID and owner IDs before you follow any signal or send any money. Stay safe.',
+      'Confirm the official server ID and owner IDs before you follow any signal. Stay safe — never send funds to unverified users.',
   },
   {
-    icon: Zap,
+    icon: Bot,
     title: 'Algo Bot Alerts',
     description:
-      'Proprietary bots scanning whale wallets, order flow, and momentum 24/7 so you never miss a setup.',
+      'Proprietary bots scanning whale wallets, order flow, and momentum 24/7 so you never miss a high-probability setup.',
   },
   {
-    icon: Users,
+    icon: Radio,
     title: 'Live Voice Trading',
     description:
-      'Join analysts every morning on live voice. Watch the screens, hear the logic, and take the trades together.',
+      'Join analysts every morning on live voice. Watch the charts, hear the logic, and take trades alongside the community.',
   },
 ];
 
@@ -55,12 +55,6 @@ export const statsData: StatItem[] = [
     value: 'Verify First',
     label: 'Check server + owner IDs',
     description: 'Always confirm the server ID and owner IDs before following any signal or sending funds.',
-  },
-  {
-    icon: Users,
-    value: '45,000+ traders',
-    label: 'Trading Empire community',
-    description: 'A serious Discord community for signals, live sessions, and profitable trading.',
   },
 ];
 

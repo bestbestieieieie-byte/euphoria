@@ -4,36 +4,30 @@
 
 .featuresHeader {
   text-align: center;
-  margin-bottom: var(--space-14);
+  margin-bottom: var(--space-16);
 }
 
 .featuresTitle {
-  font-size: clamp(30px, 4vw, 48px);
+  font-size: clamp(32px, 4.5vw, 52px);
   font-weight: var(--font-weight-extrabold);
-  letter-spacing: -0.02em;
-  margin-bottom: var(--space-4);
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-5);
 }
 
 .featuresSubtitle {
   font-size: var(--font-size-lg);
   color: var(--color-text-secondary);
-  max-width: 760px;
+  max-width: 680px;
   margin: 0 auto;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 .featuresGrid {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: var(--space-6);
-}
-
-.featuresGrid > :global(*) {
-  grid-column: span 6;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-5);
 }
 
 @media (max-width: 900px) {
-  .featuresGrid > :global(*) {
-    grid-column: span 12;
-  }
+  .featuresGrid { grid-template-columns: 1fr; }
 }

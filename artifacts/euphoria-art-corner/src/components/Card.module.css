@@ -1,22 +1,23 @@
 .card {
   position: relative;
-  background: rgba(30, 5, 5, 0.9);
-  border: 1px solid rgba(255, 80, 80, 0.3);
+  background: rgba(12, 2, 2, 0.92);
+  border: 1px solid rgba(220, 38, 38, 0.18);
   border-radius: var(--radius-2xl);
-  padding: var(--space-7);
+  padding: var(--space-8);
   transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
-  box-shadow: 0 14px 50px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
 }
 
 .card:hover {
-  border-color: rgba(255, 255, 255, 0.14);
-  transform: translateY(-3px) scale(1.01);
-  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+  border-color: rgba(220, 38, 38, 0.4);
+  transform: translateY(-4px);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.45),
+    0 0 40px rgba(220, 38, 38, 0.12);
 }
 
-.card--interactive {
-  cursor: pointer;
-}
+.card--interactive { cursor: pointer; }
 
 .card--gradient::before {
   content: '';
@@ -25,37 +26,39 @@
   border-radius: inherit;
   pointer-events: none;
   background:
-    radial-gradient(circle at 20% 10%, rgba(255, 80, 80, 0.35), transparent 55%),
-    radial-gradient(circle at 80% 20%, rgba(220, 38, 38, 0.25), transparent 55%);
-  opacity: 1;
+    radial-gradient(circle at 0% 0%, rgba(220, 38, 38, 0.18), transparent 60%),
+    radial-gradient(circle at 100% 100%, rgba(185, 28, 28, 0.12), transparent 60%);
 }
 
 .cardInner {
   position: relative;
   z-index: 1;
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-5);
 }
 
 .cardIcon {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: var(--color-text-primary);
+  background: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  color: #ff7070;
+  box-shadow: 0 0 20px rgba(220, 38, 38, 0.15);
 }
 
 .cardTitle {
   font-size: var(--font-size-xl);
   font-weight: var(--font-weight-bold);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
 }
 
 .cardDescription {
   color: var(--color-text-secondary);
-  line-height: 1.6;
+  line-height: 1.7;
+  font-size: 0.95rem;
 }

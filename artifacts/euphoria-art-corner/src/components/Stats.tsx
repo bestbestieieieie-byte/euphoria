@@ -25,11 +25,18 @@ const CopyRow: React.FC<{ label: string; value: string }> = ({ label, value }) =
         <div className={styles.copyValue}>{value}</div>
       </div>
       <button className={styles.copyButton} onClick={onCopy} aria-label={`Copy ${label}`}>
-        {copied ? <Check size={16} /> : <Copy size={16} />}
+        {copied ? <Check size={14} /> : <Copy size={14} />}
       </button>
     </div>
   );
 };
+
+const safetyItems = [
+  'Only join from the official invite link',
+  'Verify the server ID matches the one shown here',
+  'Never send funds to unverified members',
+  'Report any imposters to our moderation team',
+];
 
 export const Stats: React.FC = () => {
   return (
@@ -40,8 +47,8 @@ export const Stats: React.FC = () => {
             Verify our <span className="gradient-text">Empire</span>
           </h2>
           <p className={styles.subtitle}>
-            Don't get tricked by lookalikes. Confirm the official server ID before you follow any signal
-            or send any funds.
+            Don't get tricked by lookalikes. Confirm the official server ID before you follow any
+            signal or trust anyone claiming to be staff.
           </p>
         </div>
 
@@ -49,21 +56,23 @@ export const Stats: React.FC = () => {
           <div className={styles.verifyCard}>
             <div className={styles.cardTitle}>Official Server ID</div>
             <CopyRow label={serverInfo.name} value={serverInfo.id} />
-            <div className={styles.note}>Always check the Server ID in Discord before trusting anyone claiming to be staff.</div>
+            <div className={styles.note}>
+              Always check this Server ID in Discord before following signals or engaging with staff.
+            </div>
           </div>
 
           <div className={styles.verifyCard}>
             <div className={styles.cardTitle}>Stay Safe</div>
-            <div className={styles.copyRow} style={{ flexDirection: 'column', alignItems: 'flex-start', gap: '0.5rem' }}>
-              <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '0.9rem', lineHeight: 1.6 }}>
-                ✅ Only join from the official invite link<br />
-                ✅ Verify the server ID matches above<br />
-                ✅ Never send funds to unverified users<br />
-                ✅ Report imposters to our mods
-              </p>
+            <div className={styles.safetyList}>
+              {safetyItems.map((item, i) => (
+                <div key={i} className={styles.safetyItem}>
+                  <span className={styles.safetyIcon}>✓</span>
+                  {item}
+                </div>
+              ))}
             </div>
             <div className={styles.note}>
-              If someone claims to be staff, always confirm their identity through the official server first.
+              When in doubt, reach out to our mods directly through the verified server.
             </div>
           </div>
         </div>

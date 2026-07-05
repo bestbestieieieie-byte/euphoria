@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ChevronDown, ShieldCheck } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { Button } from './Button';
 import { serverInfo } from '@/lib/data';
 import styles from './Hero.module.css';
@@ -49,7 +49,6 @@ export const Hero: React.FC = () => {
         setLoading(false);
       }
     };
-
     fetchDiscordData();
   }, []);
 
@@ -65,24 +64,51 @@ export const Hero: React.FC = () => {
       </div>
 
       <div className={styles.heroContent}>
-        <div className={styles.heroLogo}>
-          <img src="/assets/trading-logo-optimized.gif" alt={`${serverInfo.name} Logo`} />
-        </div>
+        <motion.div
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className={styles.heroBadge}
+        >
+          <span className="badge-red">
+            <span className="dot" />
+            Live Trading Signals
+          </span>
+        </motion.div>
 
-        <h1 className={styles.heroTitle}>
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className={styles.heroLogo}
+        >
+          <img src="/assets/trading-logo-optimized.gif" alt={`${serverInfo.name} Logo`} />
+        </motion.div>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className={styles.heroTitle}
+        >
           Welcome to{' '}
           <span className="gradient-text">{serverInfo.name}</span>
-        </h1>
+        </motion.h1>
 
-        <p className={styles.heroSubtitle}>
-          <span className="gradient-text">{serverInfo.name}</span> is a 45,000+ member trading server
-          for real-time signals, live voice sessions, and algorithmic edge.
-        </p>
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className={styles.heroSubtitle}
+        >
+          A 45,000+ member Discord server built for traders — real-time signals,
+          algo bots, live voice sessions, and a verified community.
+        </motion.p>
 
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.35 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
           className={styles.discordInviteCard}
         >
           {loading ? (
@@ -96,17 +122,15 @@ export const Hero: React.FC = () => {
                   <img src="/assets/trading-logo-optimized.gif" alt="Server Icon" className={styles.inviteIcon} />
                 )}
               </div>
-
               <div className={styles.inviteInfo}>
                 <div className={styles.inviteName}>{discordData?.name || serverInfo.name}</div>
                 <div className={styles.inviteStats}>
                   <span className={styles.onlineDot} />
-                  {discordData?.online ? `${discordData.online.toLocaleString()} Online` : 'Trading Empire'}
+                  {discordData?.online ? `${discordData.online.toLocaleString()} Online` : 'Active now'}
                   <span className={styles.statsSeparator}> • </span>
                   {discordData?.members ? `${discordData.members.toLocaleString()} Members` : '45,000+ Members'}
                 </div>
               </div>
-
               <Button
                 as="a"
                 href={serverInfo.inviteLink}
@@ -121,7 +145,12 @@ export const Hero: React.FC = () => {
           )}
         </motion.div>
 
-        <div className={styles.heroActions}>
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.5 }}
+          className={styles.heroActions}
+        >
           <Button
             as="a"
             href={serverInfo.inviteLink}
@@ -138,15 +167,20 @@ export const Hero: React.FC = () => {
           >
             Verify Server ID
           </Button>
-        </div>
+        </motion.div>
 
-        <p className={styles.disclaimer}>
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.65 }}
+          className={styles.disclaimer}
+        >
           Always verify the server ID and owner IDs before following signals or sending funds. Stay safe.
-        </p>
+        </motion.p>
       </div>
 
       <button className={styles.scrollIndicator} onClick={handleScroll} aria-label="Scroll">
-        <ChevronDown size={26} />
+        <ChevronDown size={20} />
       </button>
     </section>
   );

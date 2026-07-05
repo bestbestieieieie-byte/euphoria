@@ -4,44 +4,52 @@
   left: 0;
   right: 0;
   z-index: var(--z-fixed);
-  background: rgba(40, 6, 38, 0.82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(7, 0, 0, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   transition: all var(--transition-base);
 }
 
 .scrolled {
-  background: rgba(40, 6, 38, 0.96);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  background: rgba(7, 0, 0, 0.95);
+  border-bottom-color: rgba(220, 38, 38, 0.2);
+  box-shadow:
+    0 1px 0 rgba(220, 38, 38, 0.08),
+    0 10px 40px rgba(0, 0, 0, 0.5);
 }
 
 .headerContainer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 72px;
+  height: 68px;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 0 var(--space-4);
+  padding: 0 var(--space-6);
 }
 
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-3);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: 0.06em;
+  gap: 10px;
+  font-weight: var(--font-weight-extrabold);
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-text-primary);
+  transition: opacity var(--transition-base);
 }
+
+.logo:hover { opacity: 0.85; }
 
 .logoImage {
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 186, 235, 0.4);
+  border: 1px solid rgba(220, 38, 38, 0.5);
   object-fit: cover;
+  box-shadow: 0 0 12px rgba(220, 38, 38, 0.2);
 }
 
 .nav {
@@ -50,14 +58,35 @@
 }
 
 .navLink {
+  position: relative;
   color: var(--color-text-secondary);
   font-weight: var(--font-weight-semibold);
   font-size: var(--font-size-sm);
-  transition: all var(--transition-base);
+  letter-spacing: 0.02em;
+  transition: color var(--transition-base);
+  padding-bottom: 2px;
+}
+
+.navLink::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: var(--color-primary-start);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transition: transform var(--transition-base);
+  transform-origin: left;
 }
 
 .navLink:hover {
   color: var(--color-text-primary);
+}
+
+.navLink:hover::after {
+  transform: scaleX(1);
 }
 
 .actions {
@@ -66,38 +95,48 @@
   gap: var(--space-3);
 }
 
-.verifyBtn {
-  display: none;
-}
+.verifyBtn { display: none; }
 
 .mobileMenuButton {
   display: none;
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(220, 38, 38, 0.08);
+  border: 1px solid rgba(220, 38, 38, 0.2);
   color: var(--color-text-primary);
   border-radius: var(--radius-lg);
   padding: var(--space-2);
   cursor: pointer;
+  transition: background var(--transition-base);
+}
+
+.mobileMenuButton:hover {
+  background: rgba(220, 38, 38, 0.16);
 }
 
 .mobileMenu {
   position: fixed;
-  inset: 72px 0 auto 0;
-  background: rgba(10, 10, 15, 0.96);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  inset: 68px 0 auto 0;
+  background: rgba(7, 0, 0, 0.97);
+  border-bottom: 1px solid rgba(220, 38, 38, 0.18);
   padding: var(--space-6);
   z-index: var(--z-fixed);
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-3);
+  backdrop-filter: blur(20px);
 }
 
 .mobileNavLink {
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(220, 38, 38, 0.05);
+  border: 1px solid rgba(220, 38, 38, 0.12);
   color: var(--color-text-primary);
   font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  transition: background var(--transition-base);
+}
+
+.mobileNavLink:hover {
+  background: rgba(220, 38, 38, 0.1);
 }
 
 .mobileActions {
@@ -107,21 +146,12 @@
 }
 
 @media (max-width: 860px) {
-  .nav {
-    display: none;
-  }
-
-  .verifyBtn {
-    display: inline-flex;
-  }
-
-  .mobileMenuButton {
-    display: inline-flex;
-  }
+  .nav { display: none; }
+  .verifyBtn { display: inline-flex; }
+  .mobileMenuButton { display: inline-flex; }
 }
 
 @media (max-width: 520px) {
-  .verifyBtn {
-    display: none;
-  }
+  .verifyBtn { display: none; }
+  .headerContainer { padding: 0 var(--space-4); }
 }
